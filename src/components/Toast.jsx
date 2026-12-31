@@ -5,7 +5,7 @@ function Toast() {
     const { Toast, Settoast } = useMyContext();
     const [Show, Setshow] = useState(false);
     useEffect(() => {
-        if (Toast == "") return;
+        if (Toast == "" || Toast == undefined) return;
         Setshow(true);
         setTimeout(() => {
             Setshow(false);

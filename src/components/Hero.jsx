@@ -97,12 +97,12 @@ function Hero() {
         if (Searchval == "") Setsearchres(false);
     }, [Searchval]);
     const [Selectedview, Setselectedview] = useState("upcomming");
-    const SetReminder = async (a) => {
+    const SetReminder = async (a, i) => {
         if (User.telegram != true) {
-            Settoast("Connet telegram to set reminders!!!");
+            Settoast("connect telegram to set reminders!!!");
             return;
         }
-        Setloading(true);
+        // Setloading(true);
         try {
             await helper(
                 `${url}/api/setAlert`,
@@ -117,19 +117,33 @@ function Hero() {
                 },
                 { SetUser, Settoast },
             );
-            SetUser({ ...User });
-            console.log(User);
         } catch (error) {
             console.log(error);
             Settoast(
                 "There was an error while processing the Alert, try again",
             );
         } finally {
-            Setloading(false);
+            // Setloading(false);
+            Setsettingreminder("");
+            Setcitymovies((prev) => {
+                const prevv = { ...prev };
+
+                if (a.status) {
+                    prevv.live.splice(i, 1);
+                } else {
+                    prevv.upcomming.splice(i, 1);
+                }
+                if (prevv.alerts == undefined) {
+                    prevv.alerts = [a];
+                } else {
+                    prevv.alerts = [...prevv.alerts, a];
+                }
+                return prevv;
+            });
         }
     };
-    const Handeldelete = async (a) => {
-        Setloading(true);
+    const Handeldelete = async (a, i) => {
+        SetDeletingAlert(a.id);
         try {
             await helper(
                 `${url}/api/deleteAlert`,
@@ -149,10 +163,23 @@ function Hero() {
         } catch (error) {
             Settoast("Server Error");
         } finally {
-            Setloading(false);
-            SetUser({ ...User });
+            // SetUser({ ...User });
+            Setcitymovies((prev) => {
+                const prevv = { ...prev };
+                if (a.status == false) {
+                    prevv.upcomming.push(a);
+                } else {
+                    prevv.live.push(a);
+                }
+                prevv.alerts.splice(i, 1);
+                return prevv;
+            });
+            if (Citymovies.alerts.length == 1) Setselectedview("upcomming");
+            SetDeletingAlert("");
         }
     };
+    const [DeletingAlert, SetDeletingAlert] = useState("");
+    const [Settingreminder, Setsettingreminder] = useState("");
     return (
         <div className="Hero">
             <div className="onlyonmobile Navigations">
@@ -176,7 +203,7 @@ function Hero() {
                     User.username != undefined && (
                         <Button
                             onClick={() => Setselectedview("alerts")}
-                            className={`${Selectedview == "alerts" ? "selectedview" : ""} hehe`}
+                            className={`${Selectedview == "alerts" ? "selectedview" : "hehe"} `}
                         >
                             Alerts
                         </Button>
@@ -305,7 +332,7 @@ function Hero() {
                     >
                         <h2>Upcoming Movies</h2>
                         <div className="Upcommingcontainer">
-                            {Citymovies.upcomming?.map((a) => (
+                            {Citymovies.upcomming?.map((a, i) => (
                                 <div key={a.id} className="MovieCard">
                                     <img
                                         src={a.poster_url}
@@ -320,11 +347,15 @@ function Hero() {
                                     </div>
                                     <Button
                                         className="Reminderbutton"
+                                        disabled={Settingreminder != ""}
                                         onClick={() => {
-                                            SetReminder(a);
+                                            Setsettingreminder(a.id);
+                                            SetReminder(a, i);
                                         }}
                                     >
-                                        Set Reminder
+                                        {Settingreminder == a.id
+                                            ? "processing.."
+                                            : "Set Reminder"}
                                     </Button>
                                 </div>
                             ))}
@@ -377,7 +408,7 @@ function Hero() {
                         }
                     >
                         <h2>You're Alerts</h2>
-                        {Citymovies.alerts?.map((a) => (
+                        {Citymovies.alerts?.map((a, i) => (
                             <div className="AlertCard" key={a.id}>
                                 <img
                                     src={a.poster_url}
@@ -392,11 +423,15 @@ function Hero() {
                                     <p className="Releasedate">{a.city}</p>
                                     <Button
                                         className="DeleteButton"
+                                        disabled={DeletingAlert != ""}
                                         onClick={() => {
-                                            Handeldelete(a);
+                                            Handeldelete(a, i);
+                                            SetDeletingAlert(a.id);
                                         }}
                                     >
-                                        Delete
+                                        {DeletingAlert == a.id
+                                            ? "Deleting.."
+                                            : "Delete"}
                                     </Button>
                                 </div>
                             </div>

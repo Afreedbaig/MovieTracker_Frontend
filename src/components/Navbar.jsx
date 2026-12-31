@@ -222,8 +222,10 @@ function Navbar() {
                                 }}
                             >
                                 <>
-                                    <p>city :</p>
-                                    <p>{User.city}</p>
+                                    <p>City:</p>
+                                    <p style={{ textTransform: "capitalize" }}>
+                                        {User.city}
+                                    </p>
                                     <img
                                         src="/drop.svg"
                                         alt=""

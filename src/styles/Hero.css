@@ -172,13 +172,7 @@
 .onlyonmobile {
     display: none;
 }
-.Loader {
-    position: fixed;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    background-color: rgba(255, 255, 255, 0.05);
-}
+
 .LoaderImg {
     width: 400px;
 }
@@ -206,15 +200,18 @@
     .hehe {
         background-color: rgba(255, 255, 255, 0.1) !important;
         transition: background-color 0.5s ease;
+        padding: 0 10px !important;
     }
     .selectedview {
         background-color: var(--accent) !important;
+        padding: 0 10px !important;
+        font-weight: 600;
     }
     .Searchsection {
         display: flex;
         gap: 10px;
         width: 100%;
-        justify-content: center;
+        /* justify-content: center; */
     }
     .Leftsection {
         /* display: flex;
@@ -230,19 +227,21 @@
         border-radius: 25px;
         outline: none;
         font-size: large;
+        flex: 1;
     }
     .SearchBtn {
         background-color: rgba(255, 255, 255, 0.1) !important;
         border-radius: 25px !important;
-        width: 60px;
+        /* width: 60px; */
         transition: background-color 0.15s ease-in;
+        padding: 0 15px !important;
     }
 
     .Clearbtnmob {
         min-width: 0;
         background-color: rgba(255, 255, 255, 0.1) !important;
         border-radius: 25px !important;
-        width: 60px;
+        padding: 0 15px !important;
     }
     .SearchResContainer {
         display: grid;
@@ -285,7 +284,7 @@
         border: 2px solid var(--border-subtle);
         border-radius: 15px;
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         align-items: center;
         /* justify-content: space-between; */
         gap: 10px;
@@ -295,7 +294,7 @@
         height: 100px;
     }
     .CardTextHolder {
-        width: 40%;
+        /* width: 32%; */
         display: flex;
         flex: 1;
         flex-direction: column;
@@ -303,6 +302,7 @@
     }
     .MovieTitle {
         font-weight: bold;
+        width: 100%;
     }
     .Releasedate {
         color: var(--text-secondary);
@@ -311,6 +311,8 @@
         justify-self: end;
         background-color: rgb(32, 196, 32) !important;
         font-weight: 600;
+        min-width: 0px !important;
+        width: fit-content !important;
     }
     .district {
         background-color: #5815fd !important;

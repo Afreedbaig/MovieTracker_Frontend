@@ -14,6 +14,7 @@ export default async function Fetch(url, options, context, retry = false) {
     }
     if (data?.Goodmessage != undefined) {
         context.Settoast(data?.Goodmessage);
+        console.log(data?.Goodmessage);
     }
     if (first.status == 401 && retry == false) {
         const sec = await fetch(`${U}/api/refresh`, {
