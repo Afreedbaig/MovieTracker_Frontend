@@ -18,8 +18,8 @@ function Hero() {
                 headers: { "Content-Type": "application/json" },
             });
             const db = await res.json();
-
-            if (User.username != undefined) {
+            console.log(User, db, User.username?.length);
+            if (User.username?.length > 0) {
                 const alert = await helper(
                     `${url}/api/alerts`,
                     {
@@ -29,7 +29,8 @@ function Hero() {
                     },
                     { SetUser, Settoast },
                 );
-                if (alert.records != undefined && alert.records.length != 0) {
+                console.log(alert);
+                if (alert != null && alert.records?.length > 0) {
                     const setofalerts = new Set(
                         alert.records.map((a) =>
                             JSON.stringify({
@@ -75,6 +76,8 @@ function Hero() {
                         live: newlive,
                         alerts: sendalerts,
                     });
+                } else {
+                    Setcitymovies(db);
                 }
             } else {
                 Setcitymovies(db);
@@ -167,14 +170,17 @@ function Hero() {
                         Live
                     </Button>
                 </div>
-                {Citymovies.alerts?.length != 0 && (
-                    <Button
-                        onClick={() => Setselectedview("alerts")}
-                        className={`${Selectedview == "alerts" ? "selectedview" : ""} hehe`}
-                    >
-                        Alerts
-                    </Button>
-                )}
+                {User.telegram &&
+                    Citymovies.alerts != undefined &&
+                    Citymovies.alerts?.length != 0 &&
+                    User.username != undefined && (
+                        <Button
+                            onClick={() => Setselectedview("alerts")}
+                            className={`${Selectedview == "alerts" ? "selectedview" : ""} hehe`}
+                        >
+                            Alerts
+                        </Button>
+                    )}
             </div>
             <div className="onlyonmobile Searchsection">
                 <input

@@ -25,6 +25,7 @@ function Navbar() {
     const HandelTelegarmLink = async () => {
         if (User.username == undefined) {
             Settoast("login to connect telegram");
+            return;
         }
         const data = await helper(
             `${url}/api/telegramtoken`,
@@ -60,7 +61,6 @@ function Navbar() {
             );
             console.log(res, num);
             if (res.Goodmessage != undefined) {
-                console.log(res);
                 SetUser({ ...User, telegram: true });
                 Setlinkingtelegram(false);
             }

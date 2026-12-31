@@ -1,28 +1,31 @@
+import { url as U } from "./url";
 export default async function Fetch(url, options, context, retry = false) {
     const first = await fetch(url, options);
-    const data = await first.json();
+    let data = null;
+    if (first.ok) {
+        data = await first.json();
+    }
     console.log(data);
-    if (data?.Errmessage != undefined && data.Errmessage != "Jwt expired") {
+    if (
+        data?.Errmessage != undefined &&
+        data.Errmessage != "TokenExpiredError"
+    ) {
         context.Settoast(data?.Errmessage);
     }
     if (data?.Goodmessage != undefined) {
         context.Settoast(data?.Goodmessage);
     }
-    if (
-        first.status == 401 &&
-        data.Errmessage == "Jwt expired" &&
-        retry == false
-    ) {
-        const sec = await fetch("/refresh", {
+    if (first.status == 401 && retry == false) {
+        const sec = await fetch(`${U}/api/refresh`, {
             method: "GET",
             headers: { "Content-Type": "application/json" },
             credentials: "include",
         });
-        const data = await sec.json();
-        if (sec.status == 401 && data.Errmessage == "Jwt expired") {
+        if (sec.status == 401) {
             context.SetUser(null);
             return null;
         }
+
         return Fetch(url, options, context, true);
     }
     return data;

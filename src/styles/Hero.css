@@ -330,7 +330,7 @@
 
     .Rightsection {
         display: flex;
-        flex: 1;
+        width: 100%;
         max-height: 80dvh;
         overflow: scroll;
         flex-direction: column;
