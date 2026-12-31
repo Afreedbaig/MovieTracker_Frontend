@@ -1,0 +1,74 @@
+.LogMainDiv {
+    position: relative;
+    padding: 10px;
+    background-color: var(--bg-card);
+    border-radius: 15px;
+    border: 2px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+.LogsignSections {
+    display: flex;
+    width: 70%;
+    justify-content: space-between;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 15px;
+}
+.LogBtns {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    transition: background-color 0.2s ease-in;
+}
+.Active {
+    background-color: var(--accent) !important;
+}
+.LogInfoDiv {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow: hidden;
+}
+.Grid {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition:
+        grid-template-rows 0.3s ease,
+        opacity 0.3s ease;
+}
+.labelInput {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.labelInput > label {
+    margin-left: 5px;
+    font-weight: 500;
+}
+.LogInput {
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 3px solid var(--border-subtle);
+    padding: 5px;
+    font-size: large;
+    border-radius: 25px;
+    outline: none;
+}
+.BacktoHome {
+    position: absolute;
+    right: 5px;
+    top: 0;
+    cursor: pointer;
+}
+.dontshow {
+    grid-template-rows: 0fr;
+    height: 0;
+    width: 0;
+    opacity: 0;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    pointer-events: none;
+}

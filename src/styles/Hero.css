@@ -1,0 +1,379 @@
+.Hero {
+    display: flex;
+    padding: 20px;
+    width: 100%;
+    gap: 20px;
+}
+.Leftsection {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    flex: 1;
+}
+.Searchsection {
+    display: flex;
+    gap: 10px;
+    width: 600px;
+}
+.MovieSearch {
+    width: 60%;
+    padding: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 3px solid var(--border-subtle);
+    border-radius: 25px;
+    outline: none;
+    font-size: large;
+}
+.SearchBtn {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 25px !important;
+    transition: background-color 0.15s ease-in;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .SearchBtn:hover,
+    .Clearbtn:hover {
+        background-color: var(--accent) !important;
+    }
+}
+.Clearbtn {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 25px !important;
+    min-width: 0 !important;
+    width: 10%;
+    transition: background-color 0.15s ease-in;
+}
+.SearchResContainer {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, 49%);
+    gap: 10px;
+}
+.GridMovieCard {
+    padding: 10px;
+    background-color: var(--bg-card);
+    border: 2px solid var(--border-subtle);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    /* justify-content: space-between; */
+    gap: 10px;
+}
+.Upcommingsection {
+}
+.Upcommingcontainer {
+    /* display: flex;
+    width: 100%;
+
+
+    flex-wrap: wrap;
+    gap: 10px;
+ */
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, 49%);
+    gap: 10px;
+    max-height: 300px;
+    margin-top: 10px;
+    overflow: scroll;
+}
+.MovieCard {
+    /* width: 49%; */
+    padding: 10px;
+    background-color: var(--bg-card);
+    border: 2px solid var(--border-subtle);
+    border-radius: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    /* justify-content: space-between; */
+    gap: 10px;
+}
+.Movieicon {
+    width: 80px;
+    height: 100px;
+}
+.CardTextHolder {
+    width: 40%;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+}
+.MovieTitle {
+    font-weight: bold;
+}
+.Releasedate {
+    color: var(--text-secondary);
+}
+.Reminderbutton {
+    justify-self: end;
+    background-color: rgb(32, 196, 32) !important;
+    font-weight: 600;
+}
+.district {
+    background-color: #5815fd !important;
+}
+.Livesection {
+}
+
+.Livecontainer {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, 49%);
+    gap: 10px;
+    max-height: 300px;
+    margin-top: 10px;
+    overflow: scroll;
+}
+
+.Rightsection {
+    display: flex;
+    width: 30%;
+    max-height: 80dvh;
+    overflow: scroll;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.AlertCard {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    background-color: var(--bg-card);
+    border: 3px solid var(--border-subtle);
+    border-radius: 15px;
+    padding: 10px;
+    align-items: center;
+
+    /* justify-content: space-around; */
+}
+.MovieiconinAlert {
+    width: 100px;
+    height: 120px;
+    margin-right: 10px;
+}
+.AlertCardText {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    /* width: 60%; */
+}
+.DeleteButton {
+    margin-top: 10px;
+    width: 200px !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    transition: background-color 0.1s ease;
+}
+.DeleteButton:hover {
+    background-color: var(--danger) !important;
+}
+.onlyonmobile {
+    display: none;
+}
+.Loader {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+.LoaderImg {
+    width: 400px;
+}
+
+@media (width<500px) {
+    .onlyonmobile {
+        display: block;
+    }
+    .Hero {
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        width: 100%;
+        gap: 10px;
+    }
+    .Navigations {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+    }
+    .UandL {
+        display: flex;
+        gap: 5px;
+    }
+    .hehe {
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        transition: background-color 0.5s ease;
+    }
+    .selectedview {
+        background-color: var(--accent) !important;
+    }
+    .Searchsection {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+        justify-content: center;
+    }
+    .Leftsection {
+        /* display: flex;
+        flex-direction: column; */
+        width: 100%;
+    }
+
+    .MovieSearch {
+        width: 60%;
+        padding: 8px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border: 3px solid var(--border-subtle);
+        border-radius: 25px;
+        outline: none;
+        font-size: large;
+    }
+    .SearchBtn {
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        border-radius: 25px !important;
+        width: 60px;
+        transition: background-color 0.15s ease-in;
+    }
+
+    .Clearbtnmob {
+        min-width: 0;
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        border-radius: 25px !important;
+        width: 60px;
+    }
+    .SearchResContainer {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 10px;
+    }
+    .GridMovieCard {
+        padding: 10px;
+        background-color: var(--bg-card);
+        border: 2px solid var(--border-subtle);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        /* justify-content: space-between; */
+        gap: 10px;
+    }
+    .Upcommingsection {
+    }
+    .Upcommingcontainer {
+        /* display: flex;
+    width: 100%;
+
+
+    flex-wrap: wrap;
+    gap: 10px;
+ */
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 10px;
+        max-height: 600px;
+        margin-top: 10px;
+        overflow: scroll;
+    }
+    .MovieCard {
+        /* width: 49%; */
+        padding: 10px;
+        background-color: var(--bg-card);
+        border: 2px solid var(--border-subtle);
+        border-radius: 15px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        /* justify-content: space-between; */
+        gap: 10px;
+    }
+    .Movieicon {
+        width: 80px;
+        height: 100px;
+    }
+    .CardTextHolder {
+        width: 40%;
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .MovieTitle {
+        font-weight: bold;
+    }
+    .Releasedate {
+        color: var(--text-secondary);
+    }
+    .Reminderbutton {
+        justify-self: end;
+        background-color: rgb(32, 196, 32) !important;
+        font-weight: 600;
+    }
+    .district {
+        background-color: #5815fd !important;
+    }
+    .Livesection {
+    }
+
+    .Livecontainer {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 10px;
+        max-height: 600px;
+        margin-top: 10px;
+        overflow: scroll;
+    }
+
+    .Rightsection {
+        display: flex;
+        flex: 1;
+        max-height: 80dvh;
+        overflow: scroll;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    .AlertCard {
+        width: 100%;
+        display: flex;
+        gap: 10px;
+        background-color: var(--bg-card);
+        border: 3px solid var(--border-subtle);
+        border-radius: 15px;
+        padding: 10px;
+        align-items: center;
+
+        /* justify-content: space-around; */
+    }
+    .MovieiconinAlert {
+        width: 100px;
+        height: 120px;
+        margin-right: 10px;
+    }
+    .AlertCardText {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        /* width: 60%; */
+    }
+    .DeleteButton {
+        margin-top: 10px;
+        width: 200px !important;
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        transition: background-color 0.1s ease;
+    }
+    .DeleteButton:hover {
+        background-color: unset !important;
+    }
+    .DeleteButton:active {
+        background-color: var(--danger) !important;
+    }
+    .onlyonpc {
+        display: none;
+    }
+}

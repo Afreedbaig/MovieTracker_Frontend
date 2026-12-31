@@ -1,0 +1,293 @@
+.NavbarMain {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    padding: 20px 30px;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--border-subtle);
+}
+.Nologgedin {
+    display: flex;
+    align-items: center;
+    padding: 0px 20px;
+    width: 100%;
+    justify-content: space-between;
+}
+.NologinSelectcity {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.NoLoggedInTitle {
+    font-size: larger;
+    font-weight: bold;
+}
+.NavBarLeft {
+    align-items: center;
+    display: flex;
+    gap: 30px;
+}
+.HiUser {
+    font-size: larger;
+    font-weight: bold;
+}
+.selectCity {
+    cursor: pointer;
+    align-items: center;
+    display: flex;
+    gap: 5px;
+    border: 3px solid var(--border-subtle);
+    padding: 10px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    justify-content: center;
+    position: relative;
+    font-weight: 600;
+    font-size: 16px;
+}
+.DropdownSvg {
+    width: 15px;
+    transition: transform 0.2s ease-in;
+}
+.rotateSvg {
+    transform: rotate(180deg);
+}
+
+.Listofcities {
+    position: absolute;
+    opacity: 1;
+    top: 115%;
+    right: 50%;
+    max-height: 200px;
+    transform: translateX(50%);
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    overflow: scroll;
+    background-color: var(--bg-card);
+    transition: opacity 0.25s ease-in;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 0 10px 10px 10px;
+    gap: 10px;
+}
+.Stickyinputholder {
+    width: 100%;
+    position: sticky;
+    padding: 5px 0;
+    background-color: var(--bg-card);
+    top: 0;
+}
+.Citiessearchinput {
+    background-color: black;
+    padding: 5px;
+
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    width: 100%;
+}
+
+.CityButton {
+    background-color: rgba(255, 255, 255, 0.11) !important;
+    transition: background-color 0.15s ease-in-out;
+    font-size: 15px;
+}
+.CityButton:hover {
+    background-color: var(--accent) !important;
+}
+
+.NavbarRight {
+    align-items: center;
+    display: flex;
+    gap: 20px;
+}
+.Unlink {
+    background-color: red !important;
+    font-size: 15px;
+}
+.Linkutelegram {
+    font-size: 16px;
+    font-weight: 500;
+}
+.LogoutBtn {
+    font-size: 16px;
+    font-weight: 500;
+    background-color: rgba(255, 255, 255, 0.11) !important;
+    transition: background-color 0.15s ease-in-out;
+}
+.LogoutBtn:hover {
+    background-color: var(--danger) !important;
+}
+.Nodisplay {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.Loader {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+.LoaderImg {
+    width: 400px;
+}
+.Loginn {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    justify-items: center;
+    align-items: start;
+    padding-top: 15dvh;
+    /* height: 100dvh; */
+    overflow: hidden;
+    background-color: var(--bg-page);
+    z-index: 999;
+    overflow-y: auto;
+}
+@media (width<500px) {
+    .NavbarMain {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        padding: 5px;
+        justify-content: space-between;
+        border-bottom: 3px solid var(--border-subtle);
+    }
+    .Nologgedin {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        justify-content: space-between;
+    }
+    .NoLoggedInTitle {
+        font-size: 10px;
+        width: 30%;
+        font-weight: bold;
+    }
+    .NavBarLeft {
+        align-items: center;
+        display: flex;
+        gap: 5px;
+    }
+    .HiUser {
+        font-size: 12px;
+        font-weight: bold;
+    }
+    .selectCity {
+        cursor: pointer;
+        align-items: center;
+        display: flex;
+        gap: 5px;
+        border: 1px solid var(--border-subtle);
+        padding: 2px !important;
+        border-radius: 10px;
+        background-color: rgba(255, 255, 255, 0.2) !important;
+        justify-content: center;
+        position: relative;
+        font-weight: 600;
+        font-size: 14px;
+
+        width: 120px;
+    }
+    .DropdownSvg {
+        width: 15px;
+        transition: transform 0.2s ease-in;
+    }
+    .rotateSvg {
+        transform: rotate(180deg);
+    }
+
+    .Listofcities {
+        position: absolute;
+        opacity: 1;
+        top: 115%;
+        right: 50%;
+        transform: translateX(50%);
+        overflow: scroll;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--bg-card);
+        transition: opacity 0.25s ease-in;
+        border: 3px solid rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        padding: 0 10px 10px 10px;
+        gap: 10px;
+    }
+    .Citiessearchinput {
+        background-color: black;
+        padding: 5px;
+        border: 2px solid rgba(255, 255, 255, 0.25);
+        border-radius: 10px;
+        outline: none;
+        font-size: 15px;
+    }
+
+    .CityButton {
+        background-color: rgba(255, 255, 255, 0.11) !important;
+        transition: background-color 0.15s ease-in-out;
+        font-size: 15px;
+    }
+    .CityButton:hover,
+    .CityButton:active {
+        background-color: var(--accent) !important;
+    }
+
+    .NavbarRight {
+        align-items: center;
+        display: flex;
+        gap: 5px;
+    }
+    .Linkutelegram {
+        min-width: 0;
+        font-size: 10px;
+        padding: 5px;
+        font-weight: 500;
+    }
+    .LogoutBtn {
+        font-size: 10px;
+        min-width: 0;
+        padding: 5px;
+        font-weight: 500;
+        background-color: rgba(255, 255, 255, 0.11) !important;
+        transition: background-color 0.15s ease-in-out;
+    }
+    .LogoutBtn:hover {
+        background-color: var(--danger) !important;
+    }
+    .Nodisplay {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .Loader {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background-color: rgba(255, 255, 255, 0.11);
+    }
+    .LoaderImg {
+        width: 400px;
+    }
+    .Loginn {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        justify-items: center;
+        align-items: start;
+        padding-top: 15dvh;
+        /* height: 100dvh; */
+        overflow: hidden;
+        background-color: var(--bg-page);
+        z-index: 999;
+        overflow-y: auto;
+    }
+    .onlyonpc {
+        display: none;
+    }
+}

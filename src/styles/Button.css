@@ -1,0 +1,23 @@
+.Button {
+    cursor: pointer;
+    background-color: var(--accent);
+    padding: 5px;
+    min-width: 100px;
+    border-radius: 10px;
+    border: 2px solid var(--border-subtle);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .Button:hover {
+        background-color: var(--accent-hover);
+    }
+}
+
+@media (width<500px) {
+    .Button {
+        min-width: 0;
+    }
+    .Button:active {
+        background-color: var(--accent-hover);
+    }
+}
