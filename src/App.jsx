@@ -1,4 +1,5 @@
 import "./App.css";
+import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import Toast from "./components/Toast";
@@ -10,6 +11,7 @@ function App() {
             <div className="AppMain">
                 <Navbar />
                 <Hero />
+                <Footer />
             </div>
             <Toast />
         </Context>

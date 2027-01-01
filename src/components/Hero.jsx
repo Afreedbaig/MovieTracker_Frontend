@@ -18,67 +18,31 @@ function Hero() {
                 headers: { "Content-Type": "application/json" },
             });
             const db = await res.json();
-            console.log(User, db, User.username?.length);
-            if (User.username?.length > 0) {
-                const alert = await helper(
-                    `${url}/api/alerts`,
-                    {
-                        method: "GET",
-                        headers: { "Content-Type": "application/json" },
-                        credentials: "include",
-                    },
-                    { SetUser, Settoast },
+            const alert = await helper(
+                `${url}/api/alerts`,
+                {
+                    method: "GET",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                },
+                { SetUser, Settoast },
+            );
+            if (User.username?.length > 0 && alert?.records?.length > 0) {
+                // if (alert != null && alert.records?.length > 0) {
+                const setofalerts = new Set(alert.records.map((a) => a.id));
+                const newupcomming = db.upcomming.filter(
+                    (a) => !setofalerts.has(a.id),
                 );
-                console.log(alert);
-                if (alert != null && alert.records?.length > 0) {
-                    const setofalerts = new Set(
-                        alert.records.map((a) =>
-                            JSON.stringify({
-                                movie: a.movie_url,
-                                city: a.city,
-                            }),
-                        ),
-                    );
-                    const newupcomming = db.upcomming.filter(
-                        (a) =>
-                            !setofalerts.has(
-                                JSON.stringify({
-                                    movie: a.movie,
-                                    city: a.city,
-                                }),
-                            ),
-                    );
-                    const newlive = db.live.filter(
-                        (a) =>
-                            !setofalerts.has(
-                                JSON.stringify({
-                                    movie: a.movie,
-                                    city: a.city,
-                                }),
-                            ),
-                    );
-                    const sendalerts = [...db.upcomming, ...db.live].filter(
-                        (a) =>
-                            setofalerts.has(
-                                JSON.stringify({
-                                    movie: a.movie,
-                                    city: a.city,
-                                }),
-                            ),
-                    );
-                    console.log({
-                        upcomming: newupcomming,
-                        live: newlive,
-                        alerts: sendalerts,
-                    });
-                    Setcitymovies({
-                        upcomming: newupcomming,
-                        live: newlive,
-                        alerts: sendalerts,
-                    });
-                } else {
-                    Setcitymovies(db);
-                }
+                const newlive = db.live.filter((a) => !setofalerts.has(a.id));
+
+                Setcitymovies({
+                    upcomming: newupcomming,
+                    live: newlive,
+                    alerts: alert.records,
+                });
+                // } else {
+                //     Setcitymovies(db);
+                // }
             } else {
                 Setcitymovies(db);
             }
@@ -90,7 +54,10 @@ function Hero() {
     };
     useEffect(() => {
         GetAllmovies();
-    }, [User]);
+    }, [User.city]);
+    useEffect(() => {
+        GetAllmovies();
+    }, []);
     const [Searchval, Setsearchval] = useState("");
     const [Searchres, Setsearchres] = useState(false);
     useEffect(() => {
@@ -163,7 +130,6 @@ function Hero() {
         } catch (error) {
             Settoast("Server Error");
         } finally {
-            // SetUser({ ...User });
             Setcitymovies((prev) => {
                 const prevv = { ...prev };
                 if (a.status == false) {

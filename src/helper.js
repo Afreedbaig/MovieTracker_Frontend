@@ -25,9 +25,9 @@ export default async function Fetch(url, options, context, retry = false) {
         if (sec.status == 401) {
             context.SetUser(null);
             return null;
+        } else {
+            return Fetch(url, options, context, true);
         }
-
-        return Fetch(url, options, context, true);
     }
     return data;
 }

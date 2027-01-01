@@ -1,0 +1,106 @@
+.FooterMain {
+    background-color: var(--bg-card);
+    padding: 10px;
+    padding-left: 25px;
+    border-top: 3px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.IconandText {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 5px;
+}
+.FIcon {
+    width: 50px;
+    /* height: 60px; */
+    border-radius: 10px;
+}
+.FText {
+    font-size: 20px;
+    text-decoration: underline;
+
+    font-weight: 800;
+    text-align: justify;
+}
+.ptext {
+    text-align: justify;
+    font-size: large;
+    width: 40%;
+}
+.myself {
+    font-size: 16px;
+    font-weight: 700;
+}
+.socialholder {
+    display: flex;
+    gap: 20px;
+}
+.socialimg {
+    cursor: pointer;
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+}
+.last {
+    padding-top: 20px;
+    text-align: center;
+}
+
+@media (width<500px) {
+    .FooterMain {
+        all: unset;
+        background-color: var(--bg-card);
+        padding: 10px;
+        border-top: 3px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .IconandText {
+        all: unset;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        gap: 5px;
+    }
+    .FIcon {
+        all: unset;
+        width: 50px;
+        /* height: 60px; */
+        border-radius: 10px;
+    }
+    .FText {
+        all: unset;
+        font-size: 17px;
+        font-weight: 800;
+        text-align: justify;
+    }
+    .ptext {
+        all: unset;
+        text-align: justify;
+    }
+    .myself {
+        all: unset;
+        font-size: 16px;
+        font-weight: 700;
+    }
+    .socialholder {
+        all: unset;
+        display: flex;
+        gap: 20px;
+    }
+    .socialimg {
+        all: unset;
+        width: 35px;
+        height: 35px;
+        border-radius: 8px;
+    }
+    .last {
+        all: unset;
+        padding-top: 20px;
+        text-align: center;
+    }
+}

@@ -1,12 +1,16 @@
 .Hero {
     display: flex;
     padding: 20px;
+    padding-bottom: 0;
     width: 100%;
+    max-height: 75dvh;
+    overflow: hidden;
     gap: 20px;
 }
 .Leftsection {
     display: flex;
     flex-direction: column;
+    overflow: scroll;
     gap: 30px;
     flex: 1;
 }
@@ -130,7 +134,7 @@
 .Rightsection {
     display: flex;
     width: 30%;
-    max-height: 80dvh;
+    /* max-height: 80dvh; */
     overflow: scroll;
     flex-direction: column;
     align-items: center;
@@ -182,16 +186,24 @@
         display: block;
     }
     .Hero {
-        display: flex;
+        /* display: flex;
         flex-direction: column;
         padding: 10px;
         width: 100%;
+        gap: 10px; */
+        all: unset;
+        max-height: 75dvh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
         gap: 10px;
+        padding: 10px;
     }
     .Navigations {
         display: flex;
         width: 100%;
         justify-content: space-between;
+        height: 40px;
     }
     .UandL {
         display: flex;
@@ -208,6 +220,7 @@
         font-weight: 600;
     }
     .Searchsection {
+        all: unset;
         display: flex;
         gap: 10px;
         width: 100%;

@@ -7,13 +7,16 @@ function Context({ children }) {
     const [cities, Setcities] = useState([]);
     const [User, Setuser] = useState(() => {
         const isthere = localStorage.getItem("user");
+        console.log(isthere);
         return isthere ? JSON.parse(isthere) : { city: "nellore" };
     });
     console.log(User);
     const SetUser = (data) => {
-        if (data == null) {
+        console.log(data, "from SetUser", typeof data);
+
+        if (data == null || typeof data != "object") {
             localStorage.clear();
-            SetUser({ city: "nellore" });
+            Setuser({ city: "nellore" });
         } else {
             localStorage.setItem("user", JSON.stringify(data));
             Setuser(data);

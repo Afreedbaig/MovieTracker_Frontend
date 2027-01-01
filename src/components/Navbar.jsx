@@ -163,10 +163,10 @@ function Navbar() {
                                                 key={a}
                                                 className="CityButton"
                                                 onClick={() => {
-                                                    SetUser((prev) => ({
-                                                        ...prev,
+                                                    SetUser({
+                                                        ...User,
                                                         city: a,
-                                                    }));
+                                                    });
                                                     setShowAllCities(
                                                         "Nodisplay",
                                                     );
@@ -259,10 +259,10 @@ function Navbar() {
                                                 key={a}
                                                 className="CityButton"
                                                 onClick={() => {
-                                                    SetUser((prev) => ({
-                                                        ...prev,
+                                                    SetUser({
+                                                        ...User,
                                                         city: a,
-                                                    }));
+                                                    });
                                                     setShowAllCities(
                                                         "Nodisplay",
                                                     );
