@@ -59,7 +59,7 @@ function Navbar() {
                 },
                 { Settoast, SetUser },
             );
-            console.log(res, num);
+            // console.log(res, num);
             if (res.Goodmessage != undefined) {
                 SetUser({ ...User, telegram: true });
                 Setlinkingtelegram(false);

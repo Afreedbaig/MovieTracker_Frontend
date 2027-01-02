@@ -18,16 +18,22 @@ function Hero() {
                 headers: { "Content-Type": "application/json" },
             });
             const db = await res.json();
-            const alert = await helper(
-                `${url}/api/alerts`,
-                {
-                    method: "GET",
-                    headers: { "Content-Type": "application/json" },
-                    credentials: "include",
-                },
-                { SetUser, Settoast },
-            );
-            if (User.username?.length > 0 && alert?.records?.length > 0) {
+
+            if (typeof User == "object" && User.username?.length > 0) {
+                const alert = await helper(
+                    `${url}/api/alerts`,
+                    {
+                        method: "GET",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        credentials: "include",
+                    },
+                    { SetUser, Settoast },
+                );
+                if (alert?.records?.length < 1 || alert == null) {
+                    return;
+                }
                 // if (alert != null && alert.records?.length > 0) {
                 const setofalerts = new Set(alert.records.map((a) => a.id));
                 const newupcomming = db.upcomming.filter(
@@ -69,6 +75,7 @@ function Hero() {
             Settoast("connect telegram to set reminders!!!");
             return;
         }
+        Setsettingreminder(a.id);
         // Setloading(true);
         try {
             await helper(
@@ -94,7 +101,6 @@ function Hero() {
             Setsettingreminder("");
             Setcitymovies((prev) => {
                 const prevv = { ...prev };
-
                 if (a.status) {
                     prevv.live.splice(i, 1);
                 } else {
@@ -235,7 +241,7 @@ function Hero() {
                 {(Searchres || Searchval != "") && (
                     <div className="SearchResContainer">
                         {[...Citymovies?.live, ...Citymovies?.upcomming].map(
-                            (a) => {
+                            (a, i) => {
                                 if (
                                     a.title
                                         .toLowerCase()
@@ -275,7 +281,21 @@ function Hero() {
                                             {a.status != true && (
                                                 <Button
                                                     onClick={() => {
-                                                        SetReminder(a);
+                                                        if (
+                                                            i >
+                                                            Citymovies.live
+                                                                .length
+                                                        ) {
+                                                            SetReminder(
+                                                                a,
+                                                                i -
+                                                                    Citymovies
+                                                                        .live
+                                                                        .length,
+                                                            );
+                                                        } else {
+                                                            SetReminder(a, i);
+                                                        }
                                                     }}
                                                     className="Reminderbutton "
                                                 >
@@ -315,7 +335,6 @@ function Hero() {
                                         className="Reminderbutton"
                                         disabled={Settingreminder != ""}
                                         onClick={() => {
-                                            Setsettingreminder(a.id);
                                             SetReminder(a, i);
                                         }}
                                     >

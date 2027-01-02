@@ -4,15 +4,16 @@ import "../styles/Toast.css";
 function Toast() {
     const { Toast, Settoast } = useMyContext();
     const [Show, Setshow] = useState(false);
+    console.log();
     useEffect(() => {
-        if (Toast == "" || Toast == undefined) return;
+        if (Toast == "" || typeof Toast != "string") return;
         Setshow(true);
         setTimeout(() => {
             Setshow(false);
-        }, 2000);
+        }, 3000);
         setTimeout(() => {
             Settoast("");
-        }, 2200);
+        }, 3500);
     }, [Toast]);
     return (
         <div className={`Toast ${!Show ? "dont" : ""}`}>

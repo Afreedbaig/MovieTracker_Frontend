@@ -4,6 +4,7 @@ import Button from "./Button";
 import { useMyContext } from "../Context";
 import Toast from "./Toast";
 import { url } from "../url";
+import { useGoogleLogin } from "@react-oauth/google";
 function LogSign({ Setshowlogin }) {
     const { Settoast, SetUser, User } = useMyContext();
     const [Showwhat, Setshowwhat] = useState("Login");
@@ -15,7 +16,7 @@ function LogSign({ Setshowlogin }) {
         Lpassword: "",
         Lemail: "",
     });
-    console.log(url);
+    // console.log(url);
     const Handelsignin = async () => {
         if (
             Inputs.Susername == "" ||
@@ -63,28 +64,65 @@ function LogSign({ Setshowlogin }) {
         }
     };
     const HandelLogin = async () => {
-        console.log({ email: Inputs.Lemail, password: Inputs.Lpassword });
-        const res = await fetch(`${url}/api/login`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                email: Inputs.Lemail,
-                password: Inputs.Lpassword,
-            }),
-            credentials: "include",
-        });
-        const db = await res.json();
-        if (res.ok) {
-            Settoast(db.Goodmessage);
-            SetUser({ ...User, username: db.username });
-            if (db.telegram?.length > 0) {
-                SetUser({ ...User, username: db.username, telegram: true });
+        // console.log({ email: Inputs.Lemail, password: Inputs.Lpassword });
+
+        try {
+            const res = await fetch(`${url}/api/login`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    email: Inputs.Lemail,
+                    password: Inputs.Lpassword,
+                }),
+                credentials: "include",
+            });
+            const db = await res.json();
+            if (res.ok) {
+                Settoast(db.Goodmessage);
+                SetUser({ ...User, username: db.username });
+                if (db.telegram?.length > 0) {
+                    SetUser({ ...User, username: db.username, telegram: true });
+                }
+            } else {
+                Settoast(db.Errmessage);
             }
+        } catch (error) {
+            console.log(error);
+        } finally {
             Setshowlogin(false);
-        } else {
-            Settoast(db.Errmessage);
         }
     };
+    const login = useGoogleLogin({
+        onSuccess: async (tokenResponse) => {
+            console.log(typeof tokenResponse, tokenResponse);
+            try {
+                const logingoole = await fetch(`${url}/api/gogglelogin`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        access_token: tokenResponse.access_token,
+                    }),
+                    credentials: "include",
+                });
+                const data = await logingoole.json();
+                if (!logingoole.ok) {
+                    Settoast(data.Errmessage);
+                    return;
+                }
+                SetUser({
+                    ...User,
+                    username: data.username,
+                    telegram: data.telegram?.length > 0 ? true : false,
+                });
+                Settoast(data.Goodmessage);
+                Setshowlogin(false);
+            } catch (error) {
+                console.log(error);
+            }
+        },
+        onError: (e) => console.log(e),
+        onNonOAuthError: (e) => console.log(e.message),
+    });
     return (
         <div className="LogMainDiv">
             <div className="LogsignSections">
@@ -210,6 +248,15 @@ function LogSign({ Setshowlogin }) {
             >
                 {Showwhat}
             </Button>
+            <Button
+                onClick={() => {
+                    login();
+                }}
+                className={"Logingoogle"}
+            >
+                <img src="google.png" className="googleicon" alt="" />
+                Google Login
+            </Button>
             <div
                 className="BacktoHome"
                 onClick={() => {
@@ -218,7 +265,6 @@ function LogSign({ Setshowlogin }) {
             >
                 x
             </div>
-            <Toast />
         </div>
     );
 }

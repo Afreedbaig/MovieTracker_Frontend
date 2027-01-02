@@ -1,3 +1,4 @@
+import { GoogleOAuthProvider } from "@react-oauth/google";
 import "./App.css";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
@@ -7,14 +8,16 @@ import Context from "./Context";
 
 function App() {
     return (
-        <Context>
-            <div className="AppMain">
-                <Navbar />
-                <Hero />
-                <Footer />
-            </div>
-            <Toast />
-        </Context>
+        <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
+            <Context>
+                <div className="AppMain">
+                    <Navbar />
+                    <Hero />
+                    <Footer />
+                </div>
+                <Toast />
+            </Context>
+        </GoogleOAuthProvider>
     );
 }
 
