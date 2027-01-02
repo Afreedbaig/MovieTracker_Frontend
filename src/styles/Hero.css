@@ -11,6 +11,7 @@
     display: flex;
     flex-direction: column;
     overflow: scroll;
+    scrollbar-width: none;
     gap: 30px;
     flex: 1;
 }
@@ -79,6 +80,7 @@
     max-height: 300px;
     margin-top: 10px;
     overflow: scroll;
+    scrollbar-width: none;
 }
 .MovieCard {
     /* width: 49%; */
@@ -128,6 +130,7 @@
     max-height: 300px;
     margin-top: 10px;
     overflow: scroll;
+    scrollbar-width: none;
 }
 
 .Rightsection {
@@ -135,6 +138,7 @@
     width: 30%;
     /* max-height: 80dvh; */
     overflow: scroll;
+    scrollbar-width: none;
     flex-direction: column;
     align-items: center;
     gap: 10px;
@@ -288,6 +292,7 @@
         max-height: 600px;
         margin-top: 10px;
         overflow: scroll;
+        scrollbar-width: none;
     }
     .MovieCard {
         /* width: 49%; */
@@ -340,12 +345,14 @@
         max-height: 600px;
         margin-top: 10px;
         overflow: scroll;
+        scrollbar-width: none;
     }
 
     .Rightsection {
         display: flex;
         width: 100%;
         max-height: 80dvh;
+        scrollbar-width: none;
         overflow: scroll;
         flex-direction: column;
         align-items: center;

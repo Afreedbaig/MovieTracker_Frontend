@@ -60,7 +60,7 @@ function Hero() {
     };
     useEffect(() => {
         GetAllmovies();
-    }, [User.city]);
+    }, [User]);
     useEffect(() => {
         GetAllmovies();
     }, []);
