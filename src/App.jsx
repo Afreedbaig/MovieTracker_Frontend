@@ -8,7 +8,7 @@ import Context from "./Context";
 
 function App() {
     return (
-        <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
+        <GoogleOAuthProvider clientId="451369561659-3ogl31cgbij94llnpgnd8qgvc15t7m70.apps.googleusercontent.com">
             <Context>
                 <div className="AppMain">
                     <Navbar />
