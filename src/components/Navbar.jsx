@@ -79,19 +79,25 @@ function Navbar() {
     }, [Linkingtelegram]);
     const Unlinktelegram = async () => {
         Setloading(true);
-        const res = await helper(
-            `${url}/api/unlinktelegram`,
-            {
-                method: "DELETE",
-                headers: { "Content-Type": "application/json" },
-                credentials: "include",
-            },
-            { SetUser, Settoast },
-        );
-        if (res.Goodmessage != undefined) {
-            SetUser({ ...User, telegram: false });
+        try {
+            const res = await helper(
+                `${url}/api/unlinktelegram`,
+                {
+                    method: "DELETE",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                },
+                { SetUser, Settoast },
+            );
+            if (res.Goodmessage != undefined) {
+                SetUser({ ...User, telegram: false });
+            }
+        } catch (e) {
+            console.log(e);
+        } finally {
+            Setloading(false);
+            SetTB(false);
         }
-        Setloading(false);
     };
     const Handellogout = async () => {
         await fetch(`${url}/api/logout`, {
@@ -102,6 +108,7 @@ function Navbar() {
         SetUser(null);
         Settoast("Logged out successfully");
     };
+    const [telegarm_cancle_box, SetTB] = useState(false);
     return (
         <div className="NavbarMain">
             {User.username == undefined && (
@@ -210,7 +217,7 @@ function Navbar() {
                                 position: "relative",
                             }}
                         >
-                            <Button
+                            <div
                                 className="selectCity"
                                 onClick={() => {
                                     setShowAllCities((prev) => {
@@ -221,20 +228,18 @@ function Navbar() {
                                     });
                                 }}
                             >
-                                <>
-                                    <p>City:</p>
-                                    <p style={{ textTransform: "capitalize" }}>
-                                        {User.city}
-                                    </p>
-                                    <img
-                                        src="/drop.svg"
-                                        alt=""
-                                        className={`DropdownSvg ${
-                                            showCities != "" ? "" : "rotateSvg"
-                                        }`}
-                                    />
-                                </>
-                            </Button>
+                                <p>City:</p>
+                                <p style={{ textTransform: "capitalize" }}>
+                                    {User.city}
+                                </p>
+                                <img
+                                    src="/caret-down-white-icon.png"
+                                    alt=""
+                                    className={`DropdownSvg ${
+                                        showCities != "" ? "" : "rotateSvg"
+                                    }`}
+                                />
+                            </div>
                             <div className={`Listofcities ${showCities}`}>
                                 <div className="Stickyinputholder">
                                     <input
@@ -289,7 +294,12 @@ function Navbar() {
                     </div>
                     <div className="NavbarRight">
                         {User.telegram == true ? (
-                            <Button className="Unlink" onClick={Unlinktelegram}>
+                            <Button
+                                className="Unlink"
+                                onClick={() => {
+                                    SetTB(true);
+                                }}
+                            >
                                 UnLink Telegarm
                             </Button>
                         ) : (
@@ -318,6 +328,33 @@ function Navbar() {
             {Showlogin && (
                 <div className="Loginn">
                     <LogSign Setshowlogin={Setshowlogin} />
+                </div>
+            )}
+            {telegarm_cancle_box && (
+                <div className="TelegramUnlinkconfirmation">
+                    <div className="Unlinktelegrambox">
+                        <p className="wishtounlink">
+                            You want to unlink your telegram?
+                        </p>
+                        <p>
+                            you will stop getting your alerts in telegram if you
+                            unlink you telegram
+                        </p>
+                        <div className="unlinkbtns">
+                            <Button
+                                className="cancle"
+                                onClick={() => SetTB(false)}
+                            >
+                                Cancle
+                            </Button>
+                            <Button
+                                className={"confirm"}
+                                onClick={Unlinktelegram}
+                            >
+                                Confirm
+                            </Button>
+                        </div>
+                    </div>
                 </div>
             )}
         </div>

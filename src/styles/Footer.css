@@ -1,34 +1,52 @@
 .FooterMain {
     background-color: var(--bg-card);
-    padding: 10px;
-    padding-left: 25px;
+    padding: 50px;
+    padding-bottom: 0;
     border-top: 3px solid var(--border-subtle);
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 10px;
+    width: 100%;
 }
 .IconandText {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    width: fit-content;
+    width: 70%;
+}
+.onefooter {
     width: 100%;
-    gap: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.grayline {
+    width: 100%;
+    margin: 20px 0;
+    height: 2px;
+    border-radius: 10px;
+    background-color: gray;
 }
 .FIcon {
-    width: 50px;
+    width: 100px;
     /* height: 60px; */
-    border-radius: 10px;
+    border-radius: 50px;
+    text-wrap: n;
 }
 .FText {
     font-size: 20px;
-    text-decoration: underline;
-
-    font-weight: 800;
-    text-align: justify;
+    word-wrap: none;
+    font-weight: 700;
 }
 .ptext {
     text-align: justify;
     font-size: large;
-    width: 40%;
+    /* width: 70%; */
 }
 .myself {
     font-size: 16px;
@@ -36,6 +54,7 @@
 }
 .socialholder {
     display: flex;
+    justify-content: center;
     gap: 20px;
 }
 .socialimg {
@@ -46,7 +65,7 @@
 }
 .last {
     padding-top: 20px;
-    text-align: center;
+    /* text-align: center; */
 }
 
 @media (width<500px) {
@@ -57,20 +76,19 @@
         border-top: 3px solid var(--border-subtle);
         display: flex;
         flex-direction: column;
-        gap: 10px;
     }
     .IconandText {
         all: unset;
         display: flex;
         align-items: center;
-        width: 100%;
+        flex-direction: column;
         gap: 5px;
     }
     .FIcon {
-        all: unset;
+        /* all: unset; */
         width: 50px;
         /* height: 60px; */
-        border-radius: 10px;
+        border-radius: 50px;
     }
     .FText {
         all: unset;
@@ -90,6 +108,7 @@
     .socialholder {
         all: unset;
         display: flex;
+        justify-content: center;
         gap: 20px;
     }
     .socialimg {
@@ -99,7 +118,6 @@
         border-radius: 8px;
     }
     .last {
-        all: unset;
         padding-top: 20px;
         text-align: center;
     }

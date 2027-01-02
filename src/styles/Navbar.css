@@ -35,11 +35,12 @@
     cursor: pointer;
     align-items: center;
     display: flex;
+    /* min-width: 160px; */
     gap: 5px;
-    border: 3px solid var(--border-subtle);
-    padding: 10px;
+    border: 3px solid rgba(255, 255, 255, 0.25);
+    padding: 5px;
     border-radius: 10px;
-    background-color: rgba(255, 255, 255, 0.2) !important;
+    /* background-color: rgba(255, 255, 255, 0.2) !important; */
     justify-content: center;
     position: relative;
     font-weight: 600;
@@ -58,14 +59,16 @@
     opacity: 1;
     top: 115%;
     right: 50%;
-    max-height: 200px;
+    height: 200px;
     transform: translateX(50%);
     width: 400px;
     display: flex;
     flex-direction: column;
     overflow: scroll;
     background-color: var(--bg-card);
-    transition: opacity 0.25s ease-in;
+    transition:
+        opacity 0.3s ease-in,
+        height 0.25s ease-in-out;
     border: 3px solid rgba(255, 255, 255, 0.2);
     border-radius: 10px;
     padding: 0 10px 10px 10px;
@@ -126,7 +129,11 @@
     background-color: var(--danger) !important;
 }
 .Nodisplay {
+    /* all: unset; */
+    /* position: absolute; */
     opacity: 0;
+    overflow: hidden;
+    height: 0px;
     pointer-events: none;
 }
 
@@ -152,6 +159,60 @@
     background-color: var(--bg-page);
     z-index: 999;
     overflow-y: auto;
+}
+.TelegramUnlinkconfirmation {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: grid;
+    place-items: center;
+}
+.Unlinktelegrambox {
+    /* width: 500px; */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 15px;
+    border: 3px solid rgba(255, 255, 255, 0.11);
+    height: 200px;
+    border-radius: 10px;
+    background-color: var(--bg-page);
+    animation: cometolife 0.2s ease-in-out 1;
+    /* margin: 0 auto; */
+}
+@keyframes cometolife {
+    0% {
+        opacity: 0;
+        height: 0;
+        overflow: hidden;
+    }
+    50% {
+        opacity: 1;
+        height: 100px;
+    }
+    100% {
+        opacity: 1;
+        height: 200px;
+    }
+}
+.wishtounlink {
+    font-size: large;
+    font-weight: bold;
+    text-align: center;
+}
+.unlinkbtns {
+    margin: 10px auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+.cancle,
+.confirm {
+    font-weight: 600;
+}
+.confirm {
+    background-color: red !important;
 }
 @media (width<500px) {
     .NavbarMain {
@@ -183,22 +244,23 @@
         font-weight: bold;
     }
     .selectCity {
+        /* all: unset; */
         cursor: pointer;
         align-items: center;
         display: flex;
         gap: 5px;
         border: 1px solid var(--border-subtle);
-        padding: 2px !important;
+        padding: 3px 5px;
         border-radius: 10px;
         background-color: rgba(255, 255, 255, 0.2) !important;
         justify-content: center;
         position: relative;
-        font-weight: 600;
-        font-size: 14px;
-        width: 140px;
+        font-weight: 500;
+        font-size: 12px;
+        /* width: 140px; */
     }
     .DropdownSvg {
-        width: 15px;
+        width: 10px;
         transition: transform 0.2s ease-in;
     }
     .rotateSvg {
